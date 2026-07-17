@@ -1,0 +1,29 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Galerie</span>
+    <h1>Nos résultats en images</h1>
+    <p>Pressing, maisons, bureaux, véhicules : la preuve visuelle de notre travail.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filters">
+      @for (t of tags; track t) {
+        <button class="chip" [class.active]="filter() === t" (click)="setFilter(t)">{{ t }}</button>
+      }
+    </div>
+
+    <div class="gallery-masonry">
+      @for (g of items(); track g.src) {
+        <figure class="g-item">
+          <img [src]="g.src" [alt]="g.alt" loading="lazy" />
+          <figcaption>
+            <span>{{ g.tag }}</span>
+            <small>{{ g.alt }}</small>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>

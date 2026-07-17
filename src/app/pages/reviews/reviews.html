@@ -1,0 +1,44 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Avis clients</span>
+    <h1>La parole à nos clients</h1>
+    <p>Les retours de particuliers et professionnels qui nous font confiance.</p>
+
+    <div class="rating-summary">
+      <div class="big">4,9 / 5</div>
+      <div class="stars-big">★★★★★</div>
+      <div class="muted">Basé sur +250 avis vérifiés</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-3">
+    @for (t of testimonials; track t.name) {
+      <div class="card review">
+        <div class="stars">
+          @for (_ of range(t.rating); track $index) { <span>★</span> }
+        </div>
+        <p>“{{ t.text }}”</p>
+        <div class="r-author">
+          <img [src]="t.avatar" [alt]="t.name" />
+          <div>
+            <strong>{{ t.name }}</strong>
+            <small>{{ t.role }} · {{ t.city }}</small>
+            <span class="r-service">{{ t.service }}</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container review-cta">
+    <h2>Vous avez utilisé nos services ?</h2>
+    <p>Partagez votre avis sur WhatsApp, votre retour aide d’autres clients à nous découvrir.</p>
+    <a [href]="contact.whatsappUrl" target="_blank" rel="noopener" class="btn btn-whatsapp">
+      Laisser un avis
+    </a>
+  </div>
+</section>

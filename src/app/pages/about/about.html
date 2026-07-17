@@ -1,0 +1,92 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">À propos</span>
+    <h1>Douba Service, votre partenaire propreté à Bamako</h1>
+    <p>
+      Une entreprise dédiée au pressing mobile, au nettoyage textile, à l’entretien des maisons,
+      bureaux et véhicules.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-grid">
+    <div class="about-img">
+      <img
+        src="https://images.unsplash.com/photo-1581578017093-cd30fce4eeb7?auto=format&fit=crop&w=900&q=80"
+        alt="Équipe Douba Service"
+      />
+    </div>
+    <div>
+      <span class="eyebrow">Notre histoire</span>
+      <h2>Simplifier l’entretien du quotidien</h2>
+      <p>
+        Douba Service est née d’une idée simple : permettre à chacun de profiter d’un service de
+        nettoyage professionnel sans contrainte. Savoir-faire, mobilité et organisation sont au cœur
+        de notre démarche.
+      </p>
+      <p>
+        Nos équipes interviennent chez les particuliers comme chez les professionnels, avec le même
+        souci du détail et la même rigueur.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-light">
+  <div class="container vision-mission">
+    <div class="card">
+      <span class="icon-circle"><app-icon name="target" [size]="24" /></span>
+      <h3>Notre Vision</h3>
+      <p>
+        Devenir la référence locale du pressing mobile et du nettoyage professionnel, reconnue pour
+        la qualité, la rapidité et la satisfaction client.
+      </p>
+    </div>
+    <div class="card">
+      <span class="icon-circle"><app-icon name="rocket" [size]="24" /></span>
+      <h3>Notre Mission</h3>
+      <p>
+        Offrir des services de pressing et de nettoyage haut de gamme, rapides, accessibles et
+        fiables, en respectant les biens confiés et chaque exigence client.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Nos valeurs</span>
+      <h2>Ce qui nous rend différents</h2>
+    </div>
+    <div class="grid grid-4">
+      @for (v of values; track v.title) {
+      <div class="card value">
+        <span class="icon-circle"><app-icon [name]="v.icon" [size]="24" /></span>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.text }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container engagements">
+    <h2>Nos engagements</h2>
+    <ul>
+      <li><app-icon name="check" [size]="18" /> Respect strict des délais annoncés.</li>
+      <li><app-icon name="check" [size]="18" /> Sécurité et soin des biens confiés.</li>
+      <li><app-icon name="check" [size]="18" /> Tarifs transparents, sans surprise.</li>
+      <li><app-icon name="check" [size]="18" /> Équipe formée et équipée professionnellement.</li>
+      <li>
+        <app-icon name="check" [size]="18" /> Service client réactif sur WhatsApp et téléphone.
+      </li>
+    </ul>
+    <a [href]="contact.whatsappUrl" target="_blank" rel="noopener" class="btn btn-whatsapp">
+      <app-icon name="whatsapp" [size]="18" />
+      Discuter de votre besoin
+    </a>
+  </div>
+</section>

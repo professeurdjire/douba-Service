@@ -1,0 +1,38 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Zone d’intervention</span>
+    <h1>Nous intervenons à Bamako et environs</h1>
+    <p>
+      Particuliers, bureaux, commerces et institutions : nous nous déplaçons partout dans la
+      capitale.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container zone-grid">
+    <div>
+      <h2>Quartiers couverts</h2>
+      <p>Voici une liste non exhaustive de nos zones d’intervention régulières :</p>
+      <div class="zones">
+        @for (z of zones; track z) {
+          <span class="z-chip">📍 {{ z }}</span>
+        }
+      </div>
+      <p style="margin-top:1.5rem;">
+        Votre quartier n’est pas listé ? Contactez-nous, nous étudions chaque demande.
+      </p>
+      <a [href]="contact.whatsappUrl" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        Vérifier ma zone
+      </a>
+    </div>
+    <div class="map">
+      <iframe
+        src="https://www.google.com/maps?q=Bamako%2C%20Mali&output=embed"
+        title="Carte de Bamako"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+.timeline {
+  display: grid;
+  gap: 2rem;
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.t-step {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 1.5rem;
+  align-items: flex-start;
+  position: relative;
+}
+
+.t-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 34px;
+  top: 70px;
+  bottom: -2rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-primary), transparent);
+}
+
+.t-marker {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  box-shadow: 0 10px 20px rgba(10, 102, 194, 0.3);
+}
+
+.t-icon {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.cta-block {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  border-radius: var(--radius-xl);
+  color: #fff;
+
+  h2 {
+    color: #fff;
+  }
+  p {
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .t-step {
+    grid-template-columns: 56px 1fr;
+    gap: 1rem;
+  }
+  .t-marker {
+    width: 56px;
+    height: 56px;
+    font-size: 1.1rem;
+  }
+  .t-step:not(:last-child)::before {
+    left: 27px;
+    top: 60px;
+  }
+}

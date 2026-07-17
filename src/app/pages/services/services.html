@@ -1,0 +1,44 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Nos services</span>
+    <h1>Tout ce qu’il faut pour un quotidien impeccable</h1>
+    <p>
+      Particuliers ou entreprises : nous adaptons nos prestations à votre besoin et votre rythme.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container services-list">
+    @for (s of services; track s.slug; let i = $index) {
+    <div class="service-row" [class.reverse]="i % 2 === 1">
+      <div class="service-visual">
+        <img [src]="s.image" [alt]="s.title" />
+      </div>
+      <div class="service-content">
+        <span class="service-tag">
+          <app-icon [name]="s.icon" [size]="16" />
+          {{ s.title }}
+        </span>
+        <h2>{{ s.title }}</h2>
+        <p>{{ s.description }}</p>
+        <ul class="features">
+          @for (f of s.features; track f) {
+          <li><app-icon name="check" [size]="18" /> {{ f }}</li>
+          }
+        </ul>
+        <div class="actions">
+          <a [href]="contact.whatsappUrl" target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <app-icon name="whatsapp" [size]="18" />
+            Commander
+          </a>
+          <a [href]="'tel:' + contact.phoneRaw" class="btn btn-outline">
+            <app-icon name="phone" [size]="18" />
+            Appeler
+          </a>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</section>

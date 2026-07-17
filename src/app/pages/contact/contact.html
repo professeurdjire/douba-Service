@@ -1,0 +1,101 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact & Réservation</span>
+    <h1>Réservez votre service en quelques clics</h1>
+    <p>Remplissez le formulaire, écrivez-nous sur WhatsApp ou appelez-nous directement.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="info">
+      <h2>Nos coordonnées</h2>
+
+      <div class="info-item">
+        <span class="ico">📞</span>
+        <div>
+          <small>Téléphone</small>
+          <a [href]="'tel:' + contact.phoneRaw">{{ contact.phone }}</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="ico">💬</span>
+        <div>
+          <small>WhatsApp</small>
+          <a [href]="contact.whatsappUrl" target="_blank" rel="noopener">Démarrer une discussion</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="ico">✉️</span>
+        <div>
+          <small>Email</small>
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="ico">📍</span>
+        <div>
+          <small>Adresse</small>
+          <span>{{ contact.address }}</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="ico">🕘</span>
+        <div>
+          <small>Horaires</small>
+          <span>{{ contact.hours }}</span>
+        </div>
+      </div>
+
+      <div class="info-map">
+        <iframe
+          src="https://www.google.com/maps?q=Bamako%2C%20Mali&output=embed"
+          title="Localisation Douba Service"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+
+    <form class="form card" (ngSubmit)="submit()" #f="ngForm">
+      <h2>Demander un devis</h2>
+      <p>Réponse en moins de 10 minutes, du lundi au samedi.</p>
+
+      @if (sent()) {
+        <div class="alert">✅ Votre demande a été préparée sur WhatsApp. Envoyez-la pour finaliser !</div>
+      }
+
+      <div class="field">
+        <label>Nom complet *</label>
+        <input type="text" name="name" [(ngModel)]="form.name" required placeholder="Ex : Aïssata Diallo" />
+      </div>
+      <div class="field">
+        <label>Téléphone *</label>
+        <input type="tel" name="phone" [(ngModel)]="form.phone" required placeholder="+223 7X XX XX XX" />
+      </div>
+      <div class="field">
+        <label>Service souhaité *</label>
+        <select name="service" [(ngModel)]="form.service" required>
+          <option value="" disabled>Choisir un service</option>
+          @for (s of services; track s.slug) {
+            <option [value]="s.title">{{ s.title }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label>Adresse / Quartier</label>
+        <input type="text" name="address" [(ngModel)]="form.address" placeholder="Ex : ACI 2000" />
+      </div>
+      <div class="field">
+        <label>Message</label>
+        <textarea name="message" rows="4" [(ngModel)]="form.message" placeholder="Précisez votre besoin…"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-whatsapp" [disabled]="!f.form.valid">
+        Envoyer via WhatsApp
+      </button>
+      <small class="legal">
+        En envoyant, vous serez redirigé(e) vers WhatsApp avec votre demande pré-remplie.
+      </small>
+    </form>
+  </div>
+</section>

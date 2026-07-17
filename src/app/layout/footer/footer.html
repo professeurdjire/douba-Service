@@ -1,0 +1,71 @@
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="col">
+      <div class="brand">
+        <span class="brand-icon">D</span>
+        <span>Douba <strong>Service</strong></span>
+      </div>
+      <p>Pressing mobile et nettoyage professionnel à Bamako. Votre propreté, notre priorité.</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook"><app-icon name="facebook" [size]="18" /></a>
+        <a href="#" aria-label="Instagram"><app-icon name="instagram" [size]="18" /></a>
+        <a href="#" aria-label="TikTok"><app-icon name="tiktok" [size]="18" /></a>
+      </div>
+    </div>
+
+    <div class="col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a routerLink="/">Accueil</a></li>
+        <li><a routerLink="/services">Services</a></li>
+        <li><a routerLink="/a-propos">À propos</a></li>
+        <li><a routerLink="/comment-ca-marche">Comment ça marche</a></li>
+        <li><a routerLink="/galerie">Galerie</a></li>
+        <li><a routerLink="/avis">Avis clients</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <h4>Nos services</h4>
+      <ul>
+        @for (s of services; track s.slug) {
+        <li><a routerLink="/services">{{ s.title }}</a></li>
+        }
+      </ul>
+    </div>
+
+    <div class="col">
+      <h4>Contact</h4>
+      <ul class="contact-list">
+        <li><app-icon name="map-pin" [size]="16" /> {{ contact.address }}</li>
+        <li>
+          <app-icon name="phone" [size]="16" />
+          <a [href]="'tel:' + contact.phoneRaw">{{ contact.phone }}</a>
+        </li>
+        <li>
+          <app-icon name="mail" [size]="16" />
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        </li>
+        <li><app-icon name="clock" [size]="16" /> {{ contact.hours }}</li>
+      </ul>
+      <a
+        [href]="contact.whatsappUrl"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-whatsapp"
+        style="margin-top: 1rem"
+      >
+        <app-icon name="whatsapp" [size]="18" />
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© {{ year }} Douba Service — Tous droits réservés.</span>
+      <span>Bamako, Mali</span>
+    </div>
+  </div>
+</footer>

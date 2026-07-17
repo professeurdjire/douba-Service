@@ -1,0 +1,168 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">Pressing mobile · Nettoyage pro</span>
+      <h1>
+        Pressing et nettoyage professionnel
+        <span class="accent">à domicile ou en entreprise.</span>
+      </h1>
+      <p>
+        Rapide, fiable, pratique. <strong>Douba Service</strong> vient à vous et s’occupe de tout.
+        Votre propreté, notre priorité.
+      </p>
+      <div class="hero-ctas">
+        <a [href]="contact.whatsappUrl" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <app-icon name="whatsapp" [size]="18" />
+          Commander sur WhatsApp
+        </a>
+        <a routerLink="/contact" class="btn btn-outline">Demander un devis</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img
+        src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=900&q=80"
+        alt="Pressing mobile Douba Service"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Pourquoi Douba Service</span>
+      <h2>Le service moderne qui vous fait gagner du temps</h2>
+      <p>Une équipe pro, une logistique simple, des résultats impeccables.</p>
+    </div>
+    <div class="grid grid-4">
+      @for (a of advantages; track a.title) {
+      <div class="card advantage">
+        <span class="icon-circle"><app-icon [name]="a.icon" [size]="24" /></span>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Nos services</span>
+      <h2>Une offre complète pour particuliers et professionnels</h2>
+      <p>Du pressing mobile au nettoyage de bureaux, nous couvrons tous vos besoins.</p>
+    </div>
+    <div class="grid grid-3">
+      @for (s of services; track s.slug) {
+      <div class="card service-card">
+        <div class="service-image" [style.background-image]="'url(' + s.image + ')'"></div>
+        <div class="service-body">
+          <span class="icon-circle"><app-icon [name]="s.icon" [size]="22" /></span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.short }}</p>
+          <a routerLink="/services" class="link-more">
+            En savoir plus
+            <app-icon name="arrow-right" [size]="16" />
+          </a>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Comment ça marche</span>
+      <h2>Commandez en 4 étapes simples</h2>
+    </div>
+    <div class="grid grid-4 steps">
+      @for (st of steps; track st.n) {
+      <div class="step">
+        <div class="step-num">{{ st.n }}</div>
+        <h3>{{ st.title }}</h3>
+        <p>{{ st.text }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Galerie</span>
+      <h2>La preuve par l’image</h2>
+      <p>Quelques résultats récents de nos interventions à Bamako.</p>
+    </div>
+    <div class="gallery-grid">
+      @for (g of gallery; track g.src) {
+      <figure class="gallery-item">
+        <img [src]="g.src" [alt]="g.alt" loading="lazy" />
+        <figcaption>{{ g.tag }}</figcaption>
+      </figure>
+      }
+    </div>
+    <div style="text-align: center; margin-top: 2rem">
+      <a routerLink="/galerie" class="btn btn-outline">Voir toute la galerie</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Avis clients</span>
+      <h2>Ils nous font confiance</h2>
+    </div>
+    <div class="grid grid-3">
+      @for (t of testimonials; track t.name) {
+      <div class="card testimonial">
+        <div class="stars">
+          <app-icon name="star" [size]="16" />
+          <app-icon name="star" [size]="16" />
+          <app-icon name="star" [size]="16" />
+          <app-icon name="star" [size]="16" />
+          <app-icon name="star" [size]="16" />
+        </div>
+        <p>“{{ t.text }}”</p>
+        <div class="t-author">
+          <img [src]="t.avatar" [alt]="t.name" />
+          <div>
+            <strong>{{ t.name }}</strong>
+            <small>{{ t.service }} · {{ t.city }}</small>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>Prêt à confier vos vêtements ou vos locaux à des pros ?</h2>
+      <p>Demandez votre devis gratuit. Réponse rapide garantie.</p>
+    </div>
+    <div class="cta-actions">
+      <a [href]="contact.whatsappUrl" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <app-icon name="whatsapp" [size]="18" />
+        Commander sur WhatsApp
+      </a>
+      <a [href]="'tel:' + contact.phoneRaw" class="btn btn-light">
+        <app-icon name="phone" [size]="18" />
+        Nous appeler
+      </a>
+    </div>
+  </div>
+</section>

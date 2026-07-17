@@ -1,0 +1,32 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Comment ça marche</span>
+    <h1>Un service simple, en 4 étapes</h1>
+    <p>De la commande à la livraison, tout est pensé pour vous simplifier la vie.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="timeline">
+      @for (s of steps; track s.n) {
+        <div class="t-step">
+          <div class="t-marker">{{ s.n }}</div>
+          <div class="t-card card">
+            <div class="t-icon">{{ s.icon }}</div>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="cta-block">
+      <h2>Prêt à commander ?</h2>
+      <p>Notre équipe vous répond généralement en moins de 10 minutes.</p>
+      <a [href]="contact.whatsappUrl" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        Démarrer sur WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
